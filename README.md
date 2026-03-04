@@ -38,6 +38,21 @@ spawn(["cmd", "/c", "node test-script.js", "arg1", "arg2"])
 
 // mise run my-task "arg1 arg2" // fails!
 spawn(["cmd", "/c", "node test-script.js", "arg1 arg2"])
+
+// note: if you pass it all as a single argument, the *command* runs but it's still broken, quotes get split up
+spawn(["cmd", "/c", `node test-script.js arg1 arg2 --flag1 "arg3 arg3" --flag2=arg4 --flag3="arg5 arg5"`])
+=> stdout: [
+  'C:\\Users\\Admin\\AppData\\Local\\mise\\installs\\node\\24.13.1\\node.exe',
+  'C:\\projects\\myproject\\test-script.js',
+  'arg1',
+  'arg2',
+  '--flag1',
+  '"arg3',
+  'arg3"',
+  '--flag2=arg4',
+  '--flag3="arg5',
+  'arg5"'
+]
 ```
 
 My conclusion is that cmd arg parsing is quite silly, but if you use powershell (5.1 included in windows, or powershell 7+):
@@ -62,7 +77,7 @@ windows_default_inline_shell_args = "powershell -Command" // available on all mo
 windows_default_inline_shell_args = "pwsh -c" // after installing modern powershell
 ```
 
-then the argument parsing is fixed. 
+then the argument parsing is able to be worked-around for now, but default behavior is quite unintuitive.
 
 ## Conclusion
 
