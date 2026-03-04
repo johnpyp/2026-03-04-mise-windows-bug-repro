@@ -1,0 +1,5 @@
+[tools]
+bun = "latest"
+
+[tasks.my-task]
+run = "bun run ./script.ts"
